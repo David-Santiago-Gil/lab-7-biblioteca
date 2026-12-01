@@ -11,3 +11,6 @@ Proyecto formativo SENA ADSO (Ficha 3293664) — Contenerización con Docker, Or
 - `Dockerfile`: Construcción Multi-Stage optimizada (`python:3.12` -> `python:3.12-slim`).
 - `docker-compose.yml`: Orquestación de servicios `db`, `web` y `phpmyadmin`.
 - `entrypoint.sh`: Automatización de migraciones, recolección de estáticos y arranque con Gunicorn.
+
+## Integración Continua (CI)
+- Validación automática configurada en Jenkins con Poll SCM (`*/2 * * * *`) sobre la rama `main`.
