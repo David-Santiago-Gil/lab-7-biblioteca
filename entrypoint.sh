@@ -1,7 +1,7 @@
 #!/bin/sh
 
 echo "Generando archivos de migración..."
-python manage.py makemigrations --noinput
+pyt manage.py makemigrations --noinput
 
 echo "Esperando conexión con MySQL y aplicando migraciones..."
 python manage.py migrate --noinput

@@ -1,4 +1,4 @@
-services
+services:
   # 1. Base de Datos Relacional MySQL 8.4
   db:
     image: mysql:8.4
@@ -16,7 +16,7 @@ services
     networks:
       - red_biblioteca
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}" ]
       interval: 5s
       timeout: 5s
       retries: 10
