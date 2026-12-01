@@ -16,3 +16,4 @@ Proyecto formativo SENA ADSO (Ficha 3293664) — Contenerización con Docker, Or
 - Validación automática configurada en Jenkins con Poll SCM (`*/2 * * * *`) sobre la rama `main`.
 
 hola
+g
