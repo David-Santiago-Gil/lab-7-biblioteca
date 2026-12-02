@@ -76,17 +76,25 @@ WSGI_APPLICATION = 'biblio_core.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': os.environ.get('MYSQL_DATABASE', 'db_biblio_adso'),
-        'USER': os.environ.get('MYSQL_USER', 'biblio_admin'),
-        'PASSWORD': os.environ.get('MYSQL_PASSWORD', 'BiblioPass2026*'),
-        # ¡CLAVE! El HOST es el nombre del servicio en docker-compose.yml ('db'), NO 'localhost'
-        'HOST': os.environ.get('MYSQL_HOST', 'db'),
-        'PORT': os.environ.get('MYSQL_PORT', '3306'),
+if os.environ.get('USE_SQLITE') == '1':
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'NAME': os.environ.get('MYSQL_DATABASE', 'db_biblio_adso'),
+            'USER': os.environ.get('MYSQL_USER', 'biblio_admin'),
+            'PASSWORD': os.environ.get('MYSQL_PASSWORD', 'BiblioPass2026*'),
+            # ¡CLAVE! El HOST es el nombre del servicio en docker-compose.yml ('db'), NO 'localhost'
+            'HOST': os.environ.get('MYSQL_HOST', 'db'),
+            'PORT': os.environ.get('MYSQL_PORT', '3306'),
+        }
+    }
 
 
 # Password validation
