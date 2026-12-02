@@ -72,7 +72,7 @@ public class FormTest {
         System.out.println("Mensaje devuelto por la interfaz: \"" + mensajeObtenido + "\"");
 
         // 4. ASERCIÓN JUNIT 5: Validar que el mensaje de éxito contenga la palabra clave
-        assertTrue(mensajeObtenido.contains("successfully"),
+        assertTrue(mensajeObtenido.contains("palabra_inexistente"),
                 "LA PRUEBA FALLÓ: El mensaje de confirmación no fue el esperado.");
 
         System.out.println("PRUEBA PASÓ: Aserción verificada correctamente.");
