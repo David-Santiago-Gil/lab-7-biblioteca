@@ -28,6 +28,7 @@ pipeline {
                         python3 -m venv venv_ci
                         . venv_ci/bin/activate
                         pip install --quiet -r requirements.txt
+                        python manage.py makemigrations --noinput
                         python manage.py test
                     else
                         echo "Validando sintaxis de archivos Python del proyecto..."
@@ -43,6 +44,7 @@ pipeline {
                 echo "---------- 3. EJECUCIÓN DESATENDIDA DE SELENIUM (HEADLESS MODE) ----------"
                 sh '''
                     . venv_ci/bin/activate
+                    python manage.py makemigrations --noinput
                     python manage.py migrate --noinput
                     python manage.py runserver 127.0.0.1:8000 --noreload > /tmp/django_ci.log 2>&1 &
                     SERVER_PID=$!
